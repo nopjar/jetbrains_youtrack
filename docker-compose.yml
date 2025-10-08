@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      - POSTGRES_DB=jetbrains_youtrack
+      - POSTGRES_USER=jetbrains_youtrack
+      - POSTGRES_PASSWORD=jetbrains_youtrack
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  adminer:
+    image: adminer
+    ports:
+      - "8081:8080"
+volumes:
+  pgdata:
